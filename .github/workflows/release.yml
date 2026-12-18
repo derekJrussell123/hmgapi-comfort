@@ -140,7 +140,7 @@ jobs:
           - \`${MOD}-v${VERSION}-nemesis-usb.zip\` — Universal USB installer for **NEMESIS** (`1.16` / `1.17+` standalone or with HMG-API)
           - \`${MOD}-v${VERSION}-nemesis-package.zip\` — **NEMESIS Package Store** archive (\`comfort.gen5w\`, works standalone on NEMESIS or with HMG-API)
           - \`${MOD}-v${VERSION}-hmgapi-usb.zip\` — Install from **HMG-API → Updates** with a FAT32/exFAT USB drive
-          - \`${MOD}-v${VERSION}.zip\` — Signed HMG-API mod archive on its own
+          - \`${MOD}-v${VERSION}.hmgapi.zip\` — Signed HMG-API mod archive on its own
 
           ### SHA-256 Checksums
           \`\`\`text
@@ -153,7 +153,7 @@ jobs:
 
       - name: Print HMG-API Catalogue Command
         run: |
-          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/${MOD}-v${VERSION}.zip"
-          cmd="tools/catalog.py add ${MOD}-v${VERSION}.zip --download $url --repo https://github.com/$GITHUB_REPOSITORY"
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/${MOD}-v${VERSION}.hmgapi.zip"
+          cmd="tools/catalog.py add ${MOD}-v${VERSION}.hmgapi.zip --download $url --repo https://github.com/$GITHUB_REPOSITORY"
           echo "$cmd"
           { echo "### HMG-API Catalogue"; echo; echo '```sh'; echo "$cmd"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

@@ -71,7 +71,7 @@ if [ -x "$H" ] && [ -f "${ROOT:-}/data/hmgapi/uninstall.sh" ]; then
         exit 1
     fi
     [ "$was_off" = 1 ] && : > "${ROOT:-}/data/hmgapi/mods/$ID/.disabled"
-    if ! r=$("$H" engine apply 2>&1); then
+    if ! r=$("$H" engine apply --gear-unknown-ok 2>&1); then
         echo "$r"
         if [ $new = yes ]; then
             "$H" engine remove "$ID" --from-nemesis >/dev/null 2>&1

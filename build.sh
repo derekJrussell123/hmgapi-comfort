@@ -1,6 +1,6 @@
 #!/bin/sh
 # Build, test, and sign installable HMG-API and NEMESIS packages into dist/:
-#   dist/hmgapi-comfort-v<ver>.zip                 Signed HMG-API mod archive (for HMG-API catalogue / CLI)
+#   dist/hmgapi-comfort-v<ver>.hmgapi.zip          Signed HMG-API mod archive (for HMG-API catalogue / CLI / ADB)
 #   dist/hmgapi-comfort-v<ver>-hmgapi-usb.zip      FAT32 USB stick for HMG-API -> Updates
 #   dist/hmgapi-comfort-v<ver>-nemesis-package.zip NEMESIS Package Store archive (portal.xwtk.cloud/nemesis)
 #   dist/hmgapi-comfort-v<ver>-nemesis-usb.zip     FAT32 USB stick for NEMESIS auto-prompt install
@@ -98,7 +98,7 @@ echo "$PKG_OUT"
 SIGNED_ZIP=$(echo "$PKG_OUT" | tail -1)
 
 mkdir -p dist
-HMGAPI_ZIP="dist/${MOD}-v${VER}.zip"
+HMGAPI_ZIP="dist/${MOD}-v${VER}.hmgapi.zip"
 HMGAPI_USB="dist/${MOD}-v${VER}-hmgapi-usb.zip"
 NEM_PKG="dist/${MOD}-v${VER}-nemesis-package.zip"
 NEM_USB="dist/${MOD}-v${VER}-nemesis-usb.zip"
@@ -214,6 +214,11 @@ with zipfile.ZipFile(hmg_usb, "w", zipfile.ZIP_STORED) as z:
     add_entry(z, f"HMGAPI/updates/{mod_id}-v{ver}.zip", signed_bytes, exec_bit=False, stored=True)
 PY
 sh "$HMGAPI_SDK/bin/check-scripts.sh" out/work/postinstall-check.sh
+if [ -f "${HMGAPI_VERIFY_SCRIPT:-../gen5w-suite/tools/verify-mod-release.py}" ]; then
+    python3 "${HMGAPI_VERIFY_SCRIPT:-../gen5w-suite/tools/verify-mod-release.py}" \
+        "$HMGAPI_ZIP" --expected-id "$MOD" --expected-uuid "$UUID" \
+        --engine-jar "$HMGAPI_SDK/lib/hmgapi-engine.jar" --dual-mode-nemesis "$NEM_PKG"
+fi
 
 (cd dist && sha256sum *.zip > SHA256SUMS)
 echo "== Built installable packages (author key UUID: $UUID) =="

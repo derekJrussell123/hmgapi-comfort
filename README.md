@@ -45,7 +45,7 @@ Automatically dismisses the infotainment startup confirmation screen across cold
 | **`hmgapi-comfort-v<version>-nemesis-package.zip`** | **NEMESIS Package Store** (`comfort.gen5w`) or `nemesis install` — works standalone on NEMESIS or delegates to HMG-API when present *(do not unzip onto a flash drive)* |
 | **`hmgapi-comfort-v<version>-nemesis-usb.zip`** | Universal FAT32 / exFAT USB flash drive installer (works via **NEMESIS** auto-prompt **and** **HMG-API → Updates**) |
 | **`hmgapi-comfort-v<version>-hmgapi-usb.zip`** | Installing via the **HMG-API** app (**Updates** tab) from a FAT32 / exFAT USB flash drive |
-| **`hmgapi-comfort-v<version>.zip`** | Signed HMG-API mod package on its own (`hmgapid engine install`) |
+| **`hmgapi-comfort-v<version>.hmgapi.zip`** | Signed HMG-API mod package on its own (`hmgapid engine install`) |
 
 ### Option 1 — NEMESIS Package Store (Standalone or with HMG-API)
 Install **`comfort.gen5w`** (`hmgapi-comfort-v<version>-nemesis-package.zip`) in **NEMESIS Manager** or via `nemesis install`. Tapping **Launch** in NEMESIS Manager (or **Comfort** in **All Apps**) opens the **Comfort** Material 3 dashboard directly.
