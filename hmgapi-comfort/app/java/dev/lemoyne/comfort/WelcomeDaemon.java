@@ -209,10 +209,6 @@ public final class WelcomeDaemon {
 
     private static void dismissWithRetry(String trigger, boolean coldBoot) {
         int delay = welcomeDelayMs;
-        if (coldBoot && delay < 1500) {
-            // Wait briefly after sys.boot_completed=1 so the OEM consent screen is subscribed.
-            delay = 1500;
-        }
         if (delay > 0) {
             sleepQuietly(delay);
         }

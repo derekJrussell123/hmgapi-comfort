@@ -1197,8 +1197,8 @@ public final class MainActivity extends Activity implements ComfortEngine.Listen
 
     private static String welcomeSubText(boolean standalone) {
         return standalone
-                ? "Confirms the Park safety screen on cold boot and QuickBoot wake"
-                : "Confirms the Park safety screen on cold boot and QuickBoot wake (requires HMG-API startup notice permission)";
+                ? "Confirms the startup safety screen on cold boot and QuickBoot wake"
+                : "Confirms the startup safety screen on cold boot and QuickBoot wake (requires HMG-API startup notice permission)";
     }
 
     private LinearLayout switchRow(int iconKind, int badgeBg, int badgeFg,

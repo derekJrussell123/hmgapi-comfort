@@ -211,9 +211,6 @@ public final class StandaloneVehicleBridge {
             if (noticeDone) {
                 return "ERR:refused: once per start";
             }
-            if (safeReadGearPark() != 1) {
-                return "ERR:refused: the car isn't in P";
-            }
             try {
                 backend.hideConsentScreen();
                 noticeDone = true;
@@ -222,7 +219,7 @@ public final class StandaloneVehicleBridge {
                     Thread confirm = new Thread("comfort-notice-confirm") {
                         @Override
                         public void run() {
-                            long[] gaps = { 150L, 250L, 400L, 700L, 1100L };
+                            long[] gaps = { 150L, 250L, 400L, 700L, 1100L, 1500L };
                             for (int i = 0; i < gaps.length; i++) {
                                 try {
                                     Thread.sleep(gaps[i]);
@@ -230,7 +227,6 @@ public final class StandaloneVehicleBridge {
                                     return;
                                 }
                                 if (noticeGen.get() != gen) return;
-                                if (safeReadGearPark() != 1) return;
                                 try {
                                     backend.hideConsentScreen();
                                 } catch (Throwable ignored) {}

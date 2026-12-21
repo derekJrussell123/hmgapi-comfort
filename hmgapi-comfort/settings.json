@@ -6,7 +6,7 @@
       "type": "toggle",
       "default": true,
       "title": "Auto-dismiss startup notice",
-      "description": "Dismisses the startup safety notice in Park on cold boot and QuickBoot screen wake (requires HMG-API startup notice switch on)."
+      "description": "Dismisses the startup safety notice on cold boot and QuickBoot screen wake (requires HMG-API startup notice switch on)."
     },
     {
       "key": "welcome_delay_ms",

@@ -900,8 +900,11 @@ public final class ComfortPolicyTest {
                     bridge.executeCommand("startup_notice", "dismiss", ""));
             bridge.onWake();
             simPark[0] = 0;
-            check("StandaloneVehicleBridge: startup_notice dismiss refuses when out of Park",
-                    "ERR:refused: the car isn't in P",
+            check("StandaloneVehicleBridge: startup_notice dismiss succeeds even after quick shift out of Park",
+                    "OK:ok startup notice dismissed/2",
+                    bridge.executeCommand("startup_notice", "dismiss", "") + "/" + simConsentCalls[0]);
+            check("StandaloneVehicleBridge: startup_notice dismiss still enforces once per start after wake",
+                    "ERR:refused: once per start",
                     bridge.executeCommand("startup_notice", "dismiss", ""));
             simPark[0] = 1;
 
