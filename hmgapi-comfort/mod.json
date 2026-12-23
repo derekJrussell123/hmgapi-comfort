@@ -1,12 +1,17 @@
 {
   "id": "hmgapi-comfort",
   "name": "Comfort & Startup",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "hmgapi": ">=1.0.0",
-  "authors": ["lemoyneiv"],
+  "authors": [
+    "lemoyneiv"
+  ],
   "license": "AGPL-3.0",
   "repo": "https://github.com/lemoyneiv/hmgapi-comfort",
-  "nemesis_conflicts": ["coldstart.heat", "local.hkmc.factory82"],
+  "nemesis_conflicts": [
+    "coldstart.heat",
+    "local.hkmc.factory82"
+  ],
   "description": "Automatic multi-tier cold-start seat & steering wheel warming, summer seat ventilation, Metric (°C) & Imperial (°F) vehicle unit support, automatic front-passenger occupancy & late-boarding detection, trim-aware seat option detection, rear seat policies, and startup notice dismissal.",
   "live": true,
   "apps": [
@@ -20,6 +25,14 @@
       "name": "welcome",
       "jar": "app/Comfort.apk",
       "class": "dev.lemoyne.comfort.WelcomeDaemon",
+      "user": "system",
+      "start": "android",
+      "restart": true
+    },
+    {
+      "name": "datc-climate",
+      "jar": "app/Comfort.apk",
+      "class": "dev.lemoyne.comfort.DatcClimateDaemon",
       "user": "system",
       "start": "android",
       "restart": true
@@ -75,7 +88,11 @@
     ]
   },
   "logs": {
-    "tags": ["HmgComfort"],
-    "match": ["[hmgapi-comfort]"]
+    "tags": [
+      "HmgComfort"
+    ],
+    "match": [
+      "[hmgapi-comfort]"
+    ]
   }
 }

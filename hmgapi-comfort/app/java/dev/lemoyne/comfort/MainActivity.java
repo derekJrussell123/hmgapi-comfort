@@ -14,6 +14,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -98,6 +99,7 @@ public final class MainActivity extends Activity implements ComfortEngine.Listen
     private LinearLayout ventSwitchRow;
     private ComfortWidgets.M3Switch swVent;
     private ComfortWidgets.M3Switch swToast;
+    private TextView lblDatcTestStatus;
     private TextView lblPolCardTitle;
     private TextView lblPolCardSub;
     private TextView lblPassengerPolSub;
@@ -613,6 +615,40 @@ public final class MainActivity extends Activity implements ComfortEngine.Listen
         featCard.addView(r1, r1Lp);
         featCard.addView(hairline(8));
 
+        // Manual DATC diagnostic controls. These never run automatically.
+        featCard.addView(label("Cabin temperature test (manual)", 13.5f, ON_SURFACE, true));
+        lblDatcTestStatus = label("Not connected — press Read first", 11.5f, ON_SURFACE_VAR, false);
+        LinearLayout.LayoutParams datcStatusLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        datcStatusLp.topMargin = d(4);
+        featCard.addView(lblDatcTestStatus, datcStatusLp);
+        LinearLayout datcButtons = new LinearLayout(this);
+        datcButtons.setOrientation(LinearLayout.HORIZONTAL);
+        datcButtons.setGravity(Gravity.CENTER_VERTICAL);
+        Button datcRead = new Button(this);
+        datcRead.setText("Read");
+        Button datcDown = new Button(this);
+        datcDown.setText("Temp −");
+        Button datcUp = new Button(this);
+        datcUp.setText("Temp +");
+        datcRead.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { runDatcTest("READ"); }
+        });
+        datcDown.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { runDatcTest("STEP_DOWN"); }
+        });
+        datcUp.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { runDatcTest("STEP_UP"); }
+        });
+        datcButtons.addView(datcRead, new LinearLayout.LayoutParams(0, d(42), 1f));
+        datcButtons.addView(datcDown, new LinearLayout.LayoutParams(0, d(42), 1f));
+        datcButtons.addView(datcUp, new LinearLayout.LayoutParams(0, d(42), 1f));
+        LinearLayout.LayoutParams datcButtonsLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        datcButtonsLp.topMargin = d(3);
+        featCard.addView(datcButtons, datcButtonsLp);
+        featCard.addView(hairline(8));
+
         swWheel = new ComfortWidgets.M3Switch(this, current.wheelEnabled, new ComfortWidgets.ToggleListener() {
             @Override
             public void onToggle(boolean checked) {
@@ -897,6 +933,24 @@ public final class MainActivity extends Activity implements ComfortEngine.Listen
 
     private void adjustThreshold(int which, int delta) {
         save(current.withAdjustedThreshold(which, delta, latestMetric));
+    }
+
+    private void runDatcTest(final String operation) {
+        if (lblDatcTestStatus != null) lblDatcTestStatus.setText("DATC: " + operation + "…");
+        Thread t = new Thread("ComfortDatcTest") {
+            @Override public void run() {
+                final String result = DatcClimateClient.execute(operation);
+                ui.post(new Runnable() {
+                    @Override public void run() {
+                        if (lblDatcTestStatus != null && !isFinishing()) {
+                            lblDatcTestStatus.setText(result);
+                        }
+                    }
+                });
+            }
+        };
+        t.setDaemon(true);
+        t.start();
     }
 
     private void save(final ComfortConfig next) {
