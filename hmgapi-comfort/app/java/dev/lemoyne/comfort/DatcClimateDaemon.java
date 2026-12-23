@@ -190,10 +190,12 @@ public final class DatcClimateDaemon {
     private static String step(int direction) throws Exception {
         refreshFromDumpIfNeeded();
         final float before;
+        final long beforeSeq;
         synchronized (LOCK) {
             if (!validTemp(driverC)) throw new IOException("No valid driver setpoint feedback yet; use Read and retry");
             if (!climateOn) throw new IOException("HVAC reports off; no setpoint command sent");
             before = driverC;
+            beforeSeq = updateSeq;
         }
 
         IBinder binder;
@@ -214,11 +216,11 @@ public final class DatcClimateDaemon {
 
         long deadline = SystemClock.elapsedRealtime() + 1600L;
         synchronized (LOCK) {
-            while ((!validTemp(driverC) || Math.abs(driverC - before) < 0.05f)
+            while ((updateSeq <= beforeSeq || !validTemp(driverC) || Math.abs(driverC - before) < 0.05f)
                     && SystemClock.elapsedRealtime() < deadline) {
                 LOCK.wait(Math.max(1L, deadline - SystemClock.elapsedRealtime()));
             }
-            if (!validTemp(driverC) || Math.abs(driverC - before) < 0.05f) {
+            if (updateSeq <= beforeSeq || !validTemp(driverC) || Math.abs(driverC - before) < 0.05f) {
                 return "NO_CHANGE:sent one step; no changed temperature feedback received. Before "
                         + format(before) + "°C; current " + (validTemp(driverC) ? format(driverC) + "°C" : "unknown");
             }
